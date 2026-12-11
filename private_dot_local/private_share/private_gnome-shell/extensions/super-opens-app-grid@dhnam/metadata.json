@@ -1,0 +1,7 @@
+{
+  "uuid": "super-opens-app-grid@dhnam",
+  "name": "Super Opens App Grid",
+  "description": "Pressing the Super key alone opens the app grid instead of the window overview, and closes it when pressed again.",
+  "shell-version": ["50"],
+  "version": 1
+}
