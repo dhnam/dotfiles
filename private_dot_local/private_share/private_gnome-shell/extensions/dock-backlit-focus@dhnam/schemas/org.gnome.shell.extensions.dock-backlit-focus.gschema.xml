@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.dock-backlit-focus"
+          path="/org/gnome/shell/extensions/dock-backlit-focus/">
+    <key name="corner-radius" type="i">
+      <range min="0" max="32"/>
+      <default>12</default>
+      <summary>Corner radius of the backlight, in pixels</summary>
+    </key>
+    <key name="fill-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>40</default>
+      <summary>Backlight opacity of running apps, in percent</summary>
+    </key>
+    <key name="focused-fill-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>60</default>
+      <summary>Backlight opacity of the focused app, in percent</summary>
+    </key>
+    <key name="ring-width" type="i">
+      <range min="0" max="8"/>
+      <default>2</default>
+      <summary>Width of the ring around the focused app, in pixels</summary>
+    </key>
+    <key name="ring-lighten" type="i">
+      <range min="0" max="100"/>
+      <default>20</default>
+      <summary>How much white is mixed into the app color for the ring, in percent</summary>
+    </key>
+  </schema>
+</schemalist>

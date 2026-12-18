@@ -1,0 +1,13 @@
+{{- if and (eq .chezmoi.os "linux") (not (.chezmoi.kernel.osrelease | lower | contains "microsoft")) -}}
+#!/bin/sh
+# 직접 만든 GNOME 확장(*@dhnam)의 설정 스키마를 컴파일한다. 컴파일 결과(gschemas.compiled)는 저장소에 넣지 않는다.
+# 스키마가 바뀌면 아래 해시가 바뀌어서 chezmoi가 다시 실행한다.
+{{- range (glob (joinPath .chezmoi.sourceDir "private_dot_local/private_share/private_gnome-shell/extensions/*/schemas/*.gschema.xml")) }}
+# {{ base . }}: {{ include . | sha256sum }}
+{{- end }}
+set -e
+command -v glib-compile-schemas > /dev/null || exit 0
+for dir in "$HOME"/.local/share/gnome-shell/extensions/*@dhnam/schemas; do
+    if [ -d "$dir" ]; then glib-compile-schemas "$dir"; fi
+done
+{{- end }}
