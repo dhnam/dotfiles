@@ -1,6 +1,7 @@
 // Ubuntu Dock의 "Unity7과 유사한 백라이트" 모양을 바꾼다.
 // - 실행 중인 앱: 앱 대표 색의 그라데이션 대신, 대표 색을 평평하고 옅게 깐다.
-// - 선택된 앱: 바탕을 더 진하게 하고, 대표 색을 밝게 한 테두리를 안쪽에 두른다.
+//   대표 색은 OKLCH에서 밝기를 맞추고 채도에 상한을 둬서, 앱마다 눈에 띄는 정도를 비슷하게 한다 (color.js).
+// - 선택된 앱: 바탕을 더 진하게 하고, 같은 색을 더 밝게 한 테두리를 안쪽에 두른다.
 //
 // Ubuntu Dock은 appIconIndicators.js의 RunningIndicatorBase._enableBacklight()에서
 // 아이콘 바탕(_iconContainer)에 인라인 스타일로 그라데이션을 칠한다. 이 클래스는 export되지 않으므로,
@@ -9,6 +10,7 @@
 import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {normalize} from './color.js';
 
 const DOCK_UUID = 'ubuntu-dock@ubuntu.com';
 
@@ -25,20 +27,24 @@ function parseHex(hex) {
     return m ? m.slice(1).map(h => parseInt(h, 16)) : parseHex(FALLBACK_COLOR);
 }
 
-function rgba(hex, alpha, lighten = 0) {
-    const [r, g, b] = parseHex(hex).map(c => Math.round(c + (255 - c) * lighten));
+function rgba([r, g, b], alpha) {
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 function backlightStyle(palette, focused) {
-    const color = palette?.original ?? FALLBACK_COLOR;
+    const color = parseHex(palette?.original);
+    const lightness = settings.get_int('lightness') / 100;
+    const maxChroma = settings.get_int('max-chroma') / 100;
+    const fill = normalize(color, lightness, maxChroma);
     const radius = settings.get_int('corner-radius');
     const opacity = settings.get_int(focused ? 'focused-fill-opacity' : 'fill-opacity') / 100;
-    let style = `border-radius: ${radius}px; background-color: ${rgba(color, opacity)};`;
+    let style = `border-radius: ${radius}px; background-color: ${rgba(fill, opacity)};`;
     const ringWidth = settings.get_int('ring-width');
     if (focused && ringWidth > 0) {
-        const ring = rgba(color, 1, settings.get_int('ring-lighten') / 100);
-        style += `box-shadow: inset 0 0 0 ${ringWidth}px ${ring};`;
+        // 테두리는 바탕과 같은 색상·채도에서 밝기만 흰색 쪽으로 올린다.
+        const lighten = settings.get_int('ring-lighten') / 100;
+        const ring = normalize(color, lightness + (1 - lightness) * lighten, maxChroma);
+        style += `box-shadow: inset 0 0 0 ${ringWidth}px ${rgba(ring, 1)};`;
     }
     return style;
 }

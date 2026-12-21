@@ -7,6 +7,16 @@
       <default>12</default>
       <summary>Corner radius of the backlight, in pixels</summary>
     </key>
+    <key name="lightness" type="i">
+      <range min="0" max="100"/>
+      <default>65</default>
+      <summary>Lightness of the backlight color (OKLCH L), in percent</summary>
+    </key>
+    <key name="max-chroma" type="i">
+      <range min="0" max="37"/>
+      <default>12</default>
+      <summary>Upper limit of the backlight color's chroma (OKLCH C), times 100</summary>
+    </key>
     <key name="fill-opacity" type="i">
       <range min="0" max="100"/>
       <default>40</default>
@@ -25,7 +35,7 @@
     <key name="ring-lighten" type="i">
       <range min="0" max="100"/>
       <default>20</default>
-      <summary>How much white is mixed into the app color for the ring, in percent</summary>
+      <summary>How far the ring's lightness moves from the backlight toward white, in percent</summary>
     </key>
   </schema>
 </schemalist>

@@ -1,10 +1,10 @@
 {
   "uuid": "dock-backlit-focus@dhnam",
   "name": "Dock Backlit Focus",
-  "description": "Restyles Ubuntu Dock's Unity-like backlit items: a flat, translucent tint of the app's color instead of a gradient, and a lighter ring of that color around the focused app.",
+  "description": "Restyles Ubuntu Dock's Unity-like backlit items: a flat, translucent tint of the app's color instead of a gradient, evened out in OKLCH so every app stands out about the same, and a lighter ring of that color around the focused app.",
   "shell-version": [
     "50"
   ],
-  "version": 1,
+  "version": 2,
   "settings-schema": "org.gnome.shell.extensions.dock-backlit-focus"
 }
